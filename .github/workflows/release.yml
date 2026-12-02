@@ -28,7 +28,7 @@ jobs:
           python3 -m unittest test_capture.py
           mkdir -p dist
           ./install.sh "$PWD/dist/Lab Med Capture.app"
-          /usr/bin/lipo -verify_arch "${{ matrix.arch }}" "dist/Lab Med Capture.app/Contents/MacOS/Lab Med Capture"
+          /usr/bin/lipo "dist/Lab Med Capture.app/Contents/MacOS/Lab Med Capture" -verify_arch "${{ matrix.arch }}"
           /usr/bin/ditto -c -k --keepParent "dist/Lab Med Capture.app" "dist/lab-med-capture-macos-${{ matrix.arch }}.zip"
       - uses: actions/upload-artifact@v4
         with:
