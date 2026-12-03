@@ -15,11 +15,15 @@ Turn selected laboratory medicine study text into Anki notes using the Codex CLI
 Download the Apple silicon (`arm64`) or Intel (`x86_64`) ZIP from Releases. Unzip it and move **Lab Med Capture.app** to your Applications folder. The download is locally signed and isn't notarized. If macOS blocks its first launch, use **Privacy & Security → Open Anyway** for this app after verifying where you downloaded it.
 
 1. Open the app, allow notifications and locate the stacked-rectangles icon in the menu bar.
-2. Choose **Enable Selection Capture…** and turn on Accessibility access for Lab Med Capture in System Settings.
-3. Highlight text and press **Control–Option–A**. With no captured selection, the app offers to use the clipboard and shows a preview.
+2. Choose **Enable Selection Capture… → Request Access…** and turn on Lab Med Capture under **Privacy & Security → Accessibility** (called **Device Control and Data Access** on some macOS versions).
+3. Highlight text and press **Control–Option–A**. If permission is granted but no text was captured, the app offers to use the clipboard and shows a preview.
 4. The result banner offers **Copy IDs**, **Review Draft**, or **Override** when applicable. You can also choose **Run History…** or **Copy Last IDs** from the menu.
 
 **Include Safari and Chrome URLs** is optional and may prompt for browser automation permission. The helper only reads the active tab URL for a capture. It can also use a URL supplied by the copied selection.
+
+If selection capture asks for access after an update even though the switch is on, the permission may still refer to the previous build. Remove the old **Lab Med Capture** entry in System Settings, use **+** to add the installed app again, then quit and reopen it. **Enable Selection Capture…** confirms whether macOS recognises the current build. Ad hoc signatures are tied to a particular build, so this may recur when replacing the app. [Apple’s explanation of code-signing requirements](https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements/)
+
+To start the menu-bar helper automatically, add it under **System Settings → General → Login Items → Open at Login**. If a custom syllabus on your Desktop prompts for Desktop access, put a copy in Lab Med Capture’s data folder and point `profile.json` to that copy. Update the copy when you revise the original.
 
 ## Windows
 

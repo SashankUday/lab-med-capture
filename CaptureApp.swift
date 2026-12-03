@@ -176,6 +176,18 @@ final class CaptureApp: NSObject, NSApplicationDelegate, UNUserNotificationCente
         if AXIsProcessTrusted() {
             showAlert("Selection capture is enabled", "Select text and press ⌃⌥A.")
         } else {
+            showSelectionPermissionHelp()
+        }
+    }
+
+    private func showSelectionPermissionHelp() {
+        let alert = NSAlert()
+        alert.messageText = "Selection capture needs Accessibility access"
+        alert.informativeText = "Turn on Lab Med Capture under Privacy & Security → Accessibility (also called Device Control and Data Access). If it already looks enabled after an update, remove the old entry and add the installed app again. Then quit and reopen Lab Med Capture."
+        alert.addButton(withTitle: "Request Access…")
+        alert.addButton(withTitle: "Cancel")
+        present(alert) { response in
+            guard response == .alertFirstButtonReturn else { return }
             let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
             _ = AXIsProcessTrustedWithOptions(options as CFDictionary)
         }
@@ -213,8 +225,12 @@ final class CaptureApp: NSObject, NSApplicationDelegate, UNUserNotificationCente
         guard !copying, NSApp.modalWindow == nil else { return }
         let app = frontApp()
         guard !isAnki(app) else { return }
-        guard AXIsProcessTrusted(), let app else {
+        guard let app else {
             offerClipboard(app: app)
+            return
+        }
+        guard AXIsProcessTrusted() else {
+            showSelectionPermissionHelp()
             return
         }
         copying = true
